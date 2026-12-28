@@ -1,6 +1,6 @@
-@AGENTS.md
-
 # Claude guidance
+
+@AGENTS.md
 
 Follow [AGENTS.md](AGENTS.md), especially its safety rules for privileged
 helpers, host evidence, mutation qualification, signing, and hardware claims.
@@ -14,6 +14,7 @@ deliver CI successes, new pushes, or merge-conflict transitions). Then handle
 review feedback under this policy:
 
 ### Respond to every round on its merits
+
 - Triage each comment into exactly one of: **apply** (real bug or improvement),
   **decline with recorded reasons** (commit message and chat), or **refute with
   evidence** (official docs, actual CI runs, the code itself) when a claim is
@@ -28,6 +29,7 @@ review feedback under this policy:
   chat summaries carry the record.
 
 ### Declare steady-state and stop when any of these hold
+
 - Two consecutive rounds yield no valid, actionable findings (only nits,
   restatements, or self-answered "✅ fine" items),
 - the reviewer re-raises items already declined with reasons, or contradicts
