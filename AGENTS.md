@@ -98,13 +98,22 @@ real Apple Team ID.
 
 ## Repository automation
 
-- `ci.yml` runs the portable suite and the required macOS app/helper build.
+- `ci.yml` runs the portable suite. Its macOS app/helper build runs for
+  releases and by hand.
 - `release.yml` re-runs CI, signs inside-out, notarizes, staples, verifies, and checksums.
 - `zai-code-review.yml` reviews same-repository non-draft PRs when `ZAI_API_KEY` exists.
 - Dependabot checks GitHub Actions and Swift packages weekly.
 
 Automated review is advisory. It never replaces human review of privileged or
 security-sensitive code.
+
+## Mac checks on GitHub
+
+GitHub has few Mac machines, so its Mac jobs run only for releases and when
+started by hand: `gh workflow run ci.yml --ref <branch>`. On pull requests
+they are skipped. After changing code that only a Mac can build, run the build
+and the tests on a Mac before merging, or start the job by hand and wait for
+it.
 
 <!-- shared-rules:start -->
 
