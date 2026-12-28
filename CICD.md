@@ -3,11 +3,15 @@
 BootCaptain has a portable Swift package/CLI and an XcodeGen macOS app containing
 an embedded privileged helper. Both are real products, so CI gates both.
 
+**Mac jobs.** GitHub has few Mac machines, so the Mac jobs run only for releases and
+when started by hand (`gh workflow run ci.yml --ref <branch>`). On pull requests and
+pushes to `main` they are skipped.
+
 ## Workflows
 
 | Workflow | Trigger | Purpose |
 | --- | --- | --- |
-| `ci.yml` | PRs, pushes to `main`, manual, reusable call | Build/test portable code; generate, test, build, and verify app/helper. |
+| `ci.yml` | PRs and pushes to `main` (without the Mac job), manual, reusable call | Build/test portable code; generate, test, build, and verify app/helper. |
 | `zai-code-review.yml` | Same-repository non-draft PRs | GLM 5.2 review when `ZAI_API_KEY` is configured. |
 | `release.yml` | `v*` tags | Re-prove, sign, notarize, verify, and create a draft prerelease. |
 

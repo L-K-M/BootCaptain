@@ -20,7 +20,8 @@ swift run bootcaptain coverage
 scripts/verify.sh             # macOS app/helper changes
 ```
 
-CI runs the portable suite on Linux and `scripts/verify.sh` on macOS. Do not
+CI runs the portable suite on Linux. It runs `scripts/verify.sh` on macOS only
+for releases and by hand, so run that script on your Mac first. Do not
 weaken a check or mark it best-effort to make a pull request green.
 
 ## Evidence and fixtures
