@@ -52,7 +52,8 @@ public struct SystemExtensionCollector: Collector {
                 res.status == -1 ? .skippedUnsupported : .failed))
         }
         var items: [StartupItem] = []
-        for line in res.stdout.split(separator: "\n") {
+        // "--- com.apple.system_extension.network_extension (…)" names a category, not an extension.
+        for line in res.stdout.split(separator: "\n") where !line.hasPrefix("---") {
             // Rows contain a teamID and bundle id in brackets/columns; extract a
             // bundle-id-looking token. Tolerant: the format is not contractual.
             let tokens = line.split(whereSeparator: { $0 == "\t" || $0 == " " }).map(String.init)

@@ -56,6 +56,23 @@ final class SystemExtensionCollectorTests: XCTestCase {
         XCTAssertEqual(vpn?.actionClass, .guidedAction)
     }
 
+    func testListsNoCategoriesAsExtensions() {
+        // The shape of the output on macOS 27, with one extension in each category.
+        let output = """
+        2 extension(s)
+        --- com.apple.system_extension.driver_extension (Go to 'System Settings > General > Login Items & Extensions > Driver Extensions' to modify these system extension(s))
+        enabled\tactive\tteamID\tbundleID (version)\tname\t[state]
+        *\t*\t9BNSXJN65R\tcom.acme.driver (1.4/1.4)\tcom.acme.driver\t[activated enabled]
+        --- com.apple.system_extension.network_extension (Go to 'System Settings > General > Login Items & Extensions > Network Extensions' to modify these system extension(s))
+        enabled\tactive\tteamID\tbundleID (version)\tname\t[state]
+        *\t*\t9BNSXJN65R\tcom.acme.vpn (1.0/1)\tACME VPN\t[activated enabled]
+        """
+        let ctx = ScanContext(runner: FakeRunner(["list": FakeRunner.ok(output)]))
+        let result = SystemExtensionCollector().collect(ctx)
+        XCTAssertEqual(result.items.map(\.label), ["com.acme.driver", "com.acme.vpn"])
+        XCTAssertEqual(result.coverage.itemCount, 2)
+    }
+
     func testMissingToolIsSkipped() {
         let ctx = ScanContext(runner: FakeRunner([:],
             fallback: ProcessResult(status: -1, stdout: "", stderr: "", timedOut: false)))
