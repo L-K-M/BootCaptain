@@ -144,9 +144,9 @@ public struct AttributionEngine: Sendable {
     }
 
     static func reverseDNSVendor(_ label: String) -> String? {
-        let parts = label.split(separator: ".")
+        let parts = DisplayPolish.componentsWithoutTeamID(label)
         guard parts.count >= 2 else { return nil }
-        let vendor = String(parts[1])
+        let vendor = parts[1]
         // Don't echo com.apple as a vendor hint; that's handled by trust.
         if parts[0] == "com" && vendor == "apple" { return nil }
         return vendor.capitalized
