@@ -233,6 +233,15 @@ final class AttributionEngineHelperTests: XCTestCase {
         XCTAssertEqual(AttributionEngine.reverseDNSVendor("com.dropbox.agent"), "Dropbox")
     }
 
+    func testReverseDNSIgnoresALeadingTeamID() {
+        XCTAssertEqual(AttributionEngine.reverseDNSVendor("2BUA8C4S2C.com.1password.browser-helper"), "1Password")
+        XCTAssertEqual(AttributionEngine.reverseDNSVendor("9BNSXJN65R.org.acme.agent"), "Acme")
+        XCTAssertNil(AttributionEngine.reverseDNSVendor("9BNSXJN65R.com.apple.foo"))
+        XCTAssertNil(AttributionEngine.reverseDNSVendor("9BNSXJN65R.helper"))
+        // Ten characters, but no Team ID.
+        XCTAssertEqual(AttributionEngine.reverseDNSVendor("screenshot.acme.agent"), "Acme")
+    }
+
     func testVendorFromPkgID() {
         XCTAssertEqual(AttributionEngine.vendorFromPkgID("com.microsoft.pkg.autoupdate"), "Microsoft")
     }

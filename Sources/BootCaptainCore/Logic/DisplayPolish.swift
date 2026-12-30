@@ -13,17 +13,21 @@ public enum DisplayPolish {
         label.hasPrefix("application.")
     }
 
+    /// The components of a reverse-DNS label. Some start with a Team ID, ten
+    /// characters from A-Z and 0-9, which is left out.
+    public static func componentsWithoutTeamID(_ label: String) -> [String] {
+        let parts = label.split(separator: ".").map(String.init)
+        guard let first = parts.first, first.count == 10,
+              first.allSatisfy({ $0.isUppercase || $0.isNumber }) else { return parts }
+        return Array(parts.dropFirst())
+    }
+
     /// A friendlier fallback title for a raw reverse-DNS label when attribution
     /// found nothing better. Never used for identity — display only.
     /// "2BUA8C4S2C.com.1password.browser-helper" -> "1password browser-helper"
     /// "com.foo.helperd" -> "foo helperd"
     public static func prettifyLabel(_ label: String) -> String {
-        var parts = label.split(separator: ".").map(String.init)
-        // Drop a leading 10-char Team-ID-looking component (A-Z/0-9).
-        if let first = parts.first, first.count == 10,
-           first.allSatisfy({ $0.isUppercase || $0.isNumber }) {
-            parts.removeFirst()
-        }
+        var parts = componentsWithoutTeamID(label)
         // Drop reverse-DNS TLD-ish components from the front.
         let tlds: Set<String> = ["com", "org", "net", "io", "ch", "de", "us", "co", "app", "ai"]
         while let first = parts.first, tlds.contains(first.lowercased()), parts.count > 1 {
